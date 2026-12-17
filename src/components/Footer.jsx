@@ -1,57 +1,58 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
+const LINKS = [
+  { href: '#hero', cn: '首页', en: 'Home' },
+  { href: '#philosophy', cn: '关于我们', en: 'About Us' },
+  { href: '#pricing', cn: '会员服务', en: 'Membership' },
+  { href: '#eurasian-cooperation', cn: '欧亚合作', en: 'Eurasian Cooperation' },
+  { href: '#application', cn: '申请加入', en: 'Apply Now' },
+];
+
+const CITIES = [
+  { cn: '北京', en: 'Beijing' },
+  { cn: '深圳', en: 'Shenzhen' },
+  { cn: '阿斯塔纳', en: 'Astana' },
+  { cn: '塔什干', en: 'Tashkent' },
+];
+
 const Footer = () => {
   const { language } = useLanguage();
+  const en = language === 'en';
+
+  // В китайской версии рядом с китайским названием стоит английское
+  const pair = (item) => (en ? item.en : <>{item.cn} <span lang="en" className="text-white/75">{item.en}</span></>);
 
   return (
-    <footer className="bg-[#0A1B3F] text-white font-sans pt-16 md:pt-24 pb-6 md:pb-8">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 lg:gap-24 mb-12 md:mb-16">
-          
-          <div>
-            <div className="flex items-center mb-8 bg-white p-3 rounded-[2px] w-fit">
-              <a href="#hero" onClick={(e) => { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }}>
-                <img src="/logo.png" alt="CEBC Logo" className="h-[60px] md:h-[80px] w-auto object-contain" />
-              </a>
-            </div>
-            <div className="text-gray-400 text-[15px] md:text-[18px] leading-[1.8]">
-              {language === 'en' ? (
-                <p>We connect people, empower businesses, build lasting relationships and create new opportunities across China and Eurasia.</p>
-              ) : (
-                <>
-                  <p className="mb-2 text-white/90">连接人脉，赋能商业，建立持久关系，并在中国与欧亚大陆创造全新机遇。</p>
-                  <p className="text-[14px] opacity-70 leading-[1.5]">We connect people, empower businesses, build lasting relationships and create new opportunities across China and Eurasia.</p>
-                </>
-              )}
-            </div>
+    <footer className="on-dark bg-brand text-white">
+      <div className="wrap pb-8 pt-16 md:pt-24">
+        <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr]">
+          <div className="max-w-[30em] md:col-span-2 lg:col-span-1">
+            <a href="#hero" className="inline-block overflow-hidden rounded-l-[28px] bg-white px-4 py-2">
+              <img src="/logo.png" alt="CEBC Logo" width="190" height="74" className="h-[74px] w-[190px] object-cover object-[0_53%]" />
+            </a>
+            {!en && <p className="lead mt-7">连接人脉，赋能商业，建立持久关系，并在中国与欧亚大陆创造全新机遇。</p>}
+            <p className={en ? 'lead mt-7' : 'en-line mt-3'} lang="en">We connect people, empower businesses, build lasting relationships and create new opportunities across China and Eurasia.</p>
           </div>
-          
+
           <div>
-            <h4 className="font-bold text-[18px] md:text-[22px] mb-5 md:mb-6 text-white">{language === 'en' ? 'Quick Links' : '快速链接 Quick Links'}</h4>
-            <ul className="space-y-3 md:space-y-4 text-gray-400 text-[15px] md:text-[18px]">
-              <li><a href="#hero" className="hover:text-[#F1A424] transition-colors">{language === 'en' ? 'Home' : '首页 Home'}</a></li>
-              <li><a href="#philosophy" className="hover:text-[#F1A424] transition-colors">{language === 'en' ? 'About Us' : '关于我们 About Us'}</a></li>
-              <li><a href="#pricing" className="hover:text-[#F1A424] transition-colors">{language === 'en' ? 'Membership' : '会员服务 Membership'}</a></li>
-              <li><a href="#connections" className="hover:text-[#F1A424] transition-colors">{language === 'en' ? 'Eurasian Cooperation' : '欧亚合作 Eurasian Cooperation'}</a></li>
-              <li><a href="#application" className="hover:text-[#F1A424] transition-colors">{language === 'en' ? 'Apply Now' : '申请加入 Apply Now'}</a></li>
+            <h2 className="text-[20px] font-semibold">{pair({ cn: '快速链接', en: 'Quick Links' })}</h2>
+            <ul className="mt-4">
+              {LINKS.map((link) => (
+                <li key={link.href}><a href={link.href} className="inline-block py-1.5 underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:decoration-current">{pair(link)}</a></li>
+              ))}
             </ul>
           </div>
-          
+
           <div>
-            <h4 className="font-bold text-[18px] md:text-[22px] mb-5 md:mb-6 text-white">{language === 'en' ? 'Contact Us' : '联系我们 Contact Us'}</h4>
-            <ul className="space-y-3 md:space-y-4 text-gray-400 text-[15px] md:text-[18px]">
-              <li><a href="mailto:info@cebc.org" className="hover:text-[#F1A424] transition-colors">info@cebc.org</a></li>
-              <li className="pt-2">{language === 'en' ? 'Beijing | Shenzhen' : '北京 Beijing | 深圳 Shenzhen'}</li>
-              <li>{language === 'en' ? 'Astana | Tashkent' : '阿斯塔纳 Astana | 塔什干 Tashkent'}</li>
+            <h2 className="text-[20px] font-semibold">{pair({ cn: '联系我们', en: 'Contact Us' })}</h2>
+            <p className="mt-4"><a href="mailto:info@cebc.org" className="inline-block py-1.5 font-semibold text-gold-soft underline decoration-current/40 underline-offset-4 hover:decoration-current">info@cebc.org</a></p>
+            <ul className="mt-2">
+              {CITIES.map((city) => <li key={city.en} className="py-1">{pair(city)}</li>)}
             </ul>
           </div>
-          
         </div>
-        
-        <div className="pt-6 md:pt-8 border-t border-gray-800 flex justify-center md:justify-start items-center text-[12px] md:text-[16px] text-gray-500">
-           <p>© {new Date().getFullYear()} CEBC. All rights reserved.</p>
-        </div>
+        <p className="mt-16 text-[15px] text-white/75" lang="en">© {new Date().getFullYear()} CEBC. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -1,152 +1,172 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useMarkets } from '../contexts/MarketsContext';
+import { MAP_DOTS, MAP_POINTS } from '../data/eurasiaMap';
+import { MARKETS } from '../data/markets';
+import { useHeroScene } from '../hooks/useHeroScene';
+import { Words } from './ui';
+
+const ORIGIN = MAP_POINTS.shenzhen;
+
+// Подпись рядом с точкой: [сдвиг x, сдвиг y, выравнивание], чтобы соседние города не перекрывались
+const LABELS = {
+  china: [16, 6, 'start'],
+  kazakhstan: [0, -18, 'middle'],
+  uzbekistan: [-16, 2, 'end'],
+  kyrgyzstan: [16, 0, 'start'],
+  tajikistan: [12, 20, 'start'],
+  turkmenistan: [-12, 20, 'end'],
+  russia: [14, -12, 'start'],
+  belarus: [-4, -18, 'middle'],
+  caucasus: [-16, 6, 'end'],
+};
+
+const PINS = MARKETS.filter((market) => LABELS[market.value]).map((market) => ({
+  ...market,
+  point: MAP_POINTS[market.value === 'china' ? 'beijing' : market.value],
+}));
+
+const routePath = ([x, y]) => {
+  const [ox, oy] = ORIGIN;
+  const lift = Math.hypot(x - ox, y - oy) * 0.2;
+  return `M${ox} ${oy}Q${(x + ox) / 2} ${(y + oy) / 2 - lift} ${x} ${y}`;
+};
 
 const Hero = () => {
   const { language } = useLanguage();
+  const { markets, toggleMarket } = useMarkets();
+  const en = language === 'en';
+
+  const section = useRef(null);
+  const stage = useRef(null);
+  const copy = useRef(null);
+  const photo = useRef(null);
+  const layer = useRef(null);
+  const svg = useRef(null);
+  const isScene = useHeroScene({ section, stage, copy, photo, layer, svg, origin: ORIGIN });
+
+  // Вне сцены маршруты прочерчиваются один раз, когда карта появилась на экране
+  const [isMapSeen, setIsMapSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsMapSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.5 });
+    observer.observe(svg.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="relative min-h-[100vh] flex flex-col overflow-hidden font-sans pt-[70px] md:pt-[90px]" id="hero">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/Shenzhen-hiteck-4.webp')" }}
-      >
-        {/* Soft overlay to make text readable but keep image visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B3F]/80 via-[#0A1B3F]/40 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1B3F]/90 via-[#0A1B3F]/20 to-transparent"></div>
-      </div>
-
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 flex-grow flex flex-col lg:flex-row justify-center lg:justify-between lg:items-center py-12 md:py-0">
-        {/* Left Content */}
-        <div className="max-w-2xl text-white">
-          <div className="flex items-center space-x-3 mb-4 md:mb-6">
-            <div className="h-[2px] w-[20px] md:w-[30px] bg-[#F1A424]"></div>
-            <p className="text-[11px] md:text-[16px] tracking-[0.1em] text-white">
-              {language === 'en' ? 'WIDER MARKET · CLOSER COOPERATION · LONGER-TERM OPPORTUNITIES' : '更广阔的市场 · 更紧密的合作 · 更长远的机遇'}
-            </p>
-          </div>
-          
-          <h1 className="text-[42px] md:text-[80px] font-bold leading-[1.1] mb-2 tracking-tight">
-            {language === 'en' ? 'Join CEBC' : '加入CEBC'}
+    <section id="hero" className={`hero on-dark ${isScene ? 'is-scene' : ''}`}>
+      <div ref={section} className="hero-track">
+      <div ref={stage} className="hero-stage">
+        <div ref={copy} className={`hero-copy ${isScene ? '' : 'wrap'}`}>
+          <h1 className="hero-title">
+            <span className="block">{en ? 'Join CEBC' : '加入CEBC'}</span>
+            <span className="block text-balance text-[0.62em] leading-[1.2] tracking-[-0.02em]">{en ? 'Connect China and Eurasia' : '连接中国与欧亚'}</span>
+            {!en && <span lang="en" className="mt-3 block text-[max(0.25em,16px)] font-normal leading-[1.4] tracking-normal text-white/85">Join CEBC, Connect China and Eurasia</span>}
           </h1>
-          <h2 className="text-[32px] md:text-[72px] font-bold leading-[1.1] mb-5 tracking-tight">
-            {language === 'en' ? 'Connect China and Eurasia' : '连接中国与欧亚'}
-          </h2>
-          
-          {language === 'cn' && (
-            <p className="text-[16px] md:text-[28px] font-medium mb-4 md:mb-8 text-white/80">
-              Join CEBC, Connect China and Eurasia
-            </p>
-          )}
-          {language === 'en' && <div className="h-4 md:h-6"></div>}
-          
-          <p className="text-[14px] md:text-[18px] mb-8 md:mb-12 text-white/90 leading-[1.7] max-w-[600px]">
-            {language === 'en' 
+          <p className="lead mt-6 max-w-[34em] text-white/90">
+            {en
               ? 'Become a CEBC Corporate Member to join a pragmatic, professional, and sustainable business community. Connect with government bodies, enterprises, and industry partners across China and Eurasia.'
-              : '成为CEBC企业会员，融入一个务实、专业、可持续的商业社区，与中国及欧亚地区的政府机构、企业和行业伙伴建立联系，把握更多合作与发展机会。'
-            }
+              : '成为CEBC企业会员，融入一个务实、专业、可持续的商业社区，与中国及欧亚地区的政府机构、企业和行业伙伴建立联系，把握更多合作与发展机会。'}
           </p>
-
-          <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-5">
-            <a href="#pricing" className="bg-[#F1A424] text-[#0A1B3F] text-[14px] md:text-[18px] font-bold px-6 md:px-8 py-3 md:py-3.5 rounded-[2px] hover:bg-[#ffb53a] transition-colors flex items-center justify-center">
-              {language === 'en' ? 'Become a Corporate Member' : '成为企业会员'} <span className="ml-2">→</span>
-            </a>
-            <a href="#benefits" className="border border-white/50 text-white text-[14px] md:text-[18px] font-medium px-6 md:px-8 py-3 md:py-3.5 rounded-[2px] hover:bg-white/10 transition-colors flex items-center justify-center backdrop-blur-sm">
-              {language === 'en' ? 'Explore Benefits' : '了解会员权益'}
-            </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#pricing" className="btn btn-gold">{en ? 'Become a Corporate Member' : '成为企业会员'}</a>
+            <a href="#benefits" className="btn btn-line">{en ? 'Explore Benefits' : '了解会员权益'}</a>
           </div>
+          <Words
+            className="mt-10 text-[15px] text-white/80"
+            items={en
+              ? ['Wider market', 'Closer cooperation', 'Longer-term opportunities']
+              : ['更广阔的市场', '更紧密的合作', '更长远的机遇']}
+          />
         </div>
 
-        {/* Right Content (Floating Text) */}
-        <div className="hidden lg:block text-right border-l-[2px] border-[#F1A424] pl-5 mt-12 lg:mt-0">
-          <h3 className="text-white font-medium text-[24px] tracking-[0.1em] mb-1">
-            {language === 'en' ? 'FROM CHINA' : '从中国走向欧亚'}
-          </h3>
-          <h3 className="text-white font-medium text-[24px] tracking-[0.1em] mb-4">
-            {language === 'en' ? 'TO A WIDER EURASIA' : '共创更广阔的未来'}
-          </h3>
-          {language === 'cn' && (
-            <>
-              <p className="text-white/70 text-[12px] md:text-[14px] uppercase tracking-[0.15em] leading-[1.5]">
-                FROM CHINA<br/>TO A WIDER EURASIA<br/>A SHARED TOMORROW
-              </p>
-            </>
-          )}
-          {language === 'en' && (
-             <p className="text-white/70 text-[12px] md:text-[14px] uppercase tracking-[0.15em] leading-[1.5]">
-             A SHARED TOMORROW
-           </p>
-          )}
+        <div ref={photo} className="hero-photo">
+          <img src="/images/Shenzhen-hiteck-4.webp" alt={en ? 'Shenzhen Civic Center and the city skyline' : '深圳市民中心与城市天际线'} fetchPriority="high" />
+        </div>
+
+        <div ref={layer} className={`map-layer ${isScene ? '' : 'wrap'}`}>
+          <div className="map-panel">
+            <h2 className="text-[clamp(30px,2.9vw,40px)] font-semibold leading-[1.2] tracking-[-0.02em]">
+              {en ? <>From China<br />to a wider Eurasia</> : <>从中国走向欧亚<br />共创更广阔的未来</>}
+            </h2>
+            {en
+              ? <p className="en-line mt-4">A shared tomorrow</p>
+              : <p className="en-line mt-4" lang="en">From China to a wider Eurasia<br />A shared tomorrow</p>}
+
+            <fieldset className="map-choice mt-8">
+              <legend className="mb-3 text-[15px] text-white/85">{en ? 'Select Markets' : '请选择关注市场'}</legend>
+              <div className="flex flex-wrap gap-2">
+                {MARKETS.map((market) => {
+                  const isOn = markets.includes(market.value);
+                  return (
+                    <button key={market.value} type="button" aria-pressed={isOn} onClick={() => toggleMarket(market.value)} className={`chip ${isOn ? 'is-on' : ''}`}>
+                      {en ? market.en : market.cn}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <a href="#application" className="map-cta btn btn-gold mt-6 self-start">{en ? 'Become a Member' : '成为会员'}</a>
+          </div>
+
+          <svg
+            ref={svg}
+            className={`map-svg ${markets.length ? 'has-choice' : ''}`}
+            viewBox={isScene ? '0 0 1600 900' : '520 170 960 540'}
+            preserveAspectRatio={isScene ? 'xMidYMid slice' : 'xMidYMid meet'}
+            style={isScene ? undefined : { '--draw': isMapSeen ? 0 : 1 }}
+            aria-hidden="true"
+          >
+            <g className="map-dots"><path d={MAP_DOTS} /></g>
+            {PINS.map((pin) => (
+              <path key={pin.value} className={`route ${markets.includes(pin.value) ? 'is-on' : ''}`} d={routePath(pin.point)} pathLength="1" />
+            ))}
+            {!isScene && <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="13" fill="#f0a800" />}
+            {PINS.map(({ value, cn, en: enName, point: [x, y] }) => {
+              const [dx, dy, anchor] = LABELS[value];
+              return (
+                <g key={value} className={`pin ${markets.includes(value) ? 'is-on' : ''}`} onClick={() => toggleMarket(value)}>
+                  <circle className="pin-hit" cx={x} cy={y} r="16" />
+                  <circle className="pin-dot" cx={x} cy={y} r="5" />
+                  <text x={x + dx} y={y + dy} textAnchor={anchor}>{en ? enName : cn}</text>
+                </g>
+              );
+            })}
+          </svg>
         </div>
       </div>
-
-      {/* Stats Bar at bottom */}
-      <div className="relative z-10 w-full border-t border-white/20 bg-[#0A1B3F]/80 backdrop-blur-md mt-auto">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-12 py-4 md:py-5">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-            {/* Stat 1 */}
-            <div className="flex items-center space-x-2 md:space-x-4 group">
-              <svg className="w-6 h-6 md:w-8 md:h-8 text-white/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-              <div>
-                <div className="text-white font-bold text-[20px] md:text-[28px]">100+</div>
-                {language === 'en' ? (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5">Members & Partners</div>
-                ) : (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">会员与合作伙伴</div>
-                )}
-              </div>
-            </div>
-            
-            {/* Stat 2 */}
-            <div className="flex items-center space-x-2 md:space-x-4 border-l border-white/20 pl-3 md:pl-8 group">
-              <svg className="w-6 h-6 md:w-8 md:h-8 text-white/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-              </svg>
-              <div>
-                <div className="text-white font-bold text-[20px] md:text-[28px]">5</div>
-                {language === 'en' ? (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">Central Asian<br/>Countries</div>
-                ) : (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">中亚国家</div>
-                )}
-              </div>
-            </div>
-            
-            {/* Stat 3 */}
-            <div className="flex items-center space-x-2 md:space-x-4 border-t md:border-t-0 md:border-l border-white/20 pt-3 md:pt-0 md:pl-8 group">
-              <svg className="w-6 h-6 md:w-8 md:h-8 text-white/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg>
-              <div>
-                <div className="text-white font-bold text-[20px] md:text-[28px]">{language === 'en' ? 'Abundant' : '丰富的'}</div>
-                {language === 'en' ? (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">Opportunities</div>
-                ) : (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">商业机会</div>
-                )}
-              </div>
-            </div>
-            
-            {/* Stat 4 */}
-            <div className="flex items-center space-x-2 md:space-x-4 border-t md:border-t-0 border-l border-white/20 pl-3 md:pl-8 pt-3 md:pt-0 group">
-              <svg className="w-6 h-6 md:w-8 md:h-8 text-white/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-              </svg>
-              <div>
-                <div className="text-white font-bold text-[20px] md:text-[28px]">{language === 'en' ? 'Strong' : '强大的'}</div>
-                {language === 'en' ? (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">Expert Network</div>
-                ) : (
-                  <div className="text-gray-400 text-[10px] md:text-[14px] mt-0.5 leading-[1.3]">专家网络</div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
+      <Facts />
     </section>
+  );
+};
+
+const FACTS = [
+  { valueCn: '100+', valueEn: '100+', cn: '会员与合作伙伴', en: 'Members & Partners' },
+  { valueCn: '5', valueEn: '5', cn: '中亚国家', en: 'Central Asian Countries' },
+  { valueCn: '丰富的', valueEn: 'Abundant', cn: '商业机会', en: 'Opportunities' },
+  { valueCn: '强大的', valueEn: 'Strong', cn: '专家网络', en: 'Expert Network' },
+];
+
+const Facts = () => {
+  const { language } = useLanguage();
+  const en = language === 'en';
+  return (
+    <div className="relative z-10 bg-brand-deep">
+      <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
+        {FACTS.map((fact) => (
+          <div key={fact.en} className="flex flex-col-reverse justify-end">
+            <dt className="text-[15px] text-white/80">{en ? fact.en : fact.cn}</dt>
+            <dd className="text-[clamp(28px,2.6vw,40px)] font-semibold leading-tight">{en ? fact.valueEn : fact.valueCn}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 };
 

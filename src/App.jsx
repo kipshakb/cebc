@@ -1,5 +1,6 @@
 import React from 'react';
 import { LanguageProvider } from './contexts/LanguageContext';
+import { MarketsProvider } from './contexts/MarketsContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Philosophy from './components/Philosophy';
@@ -13,9 +14,9 @@ import Footer from './components/Footer';
 function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-white">
+      <MarketsProvider>
         <Navbar />
-        <div> {/* Padding handled by sections or scroll-padding */}
+        <main>
           <Hero />
           <Philosophy />
           <ChineseCompanies />
@@ -23,9 +24,9 @@ function App() {
           <Benefits />
           <Pricing />
           <Application />
-          <Footer />
-        </div>
-      </div>
+        </main>
+        <Footer />
+      </MarketsProvider>
     </LanguageProvider>
   );
 }
