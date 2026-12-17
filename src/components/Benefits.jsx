@@ -11,7 +11,7 @@ const Benefits = () => {
       titleEn: "Official Corporate Member Status",
       descCn: "获得CEBC企业会员资格及官方会员证书，确立在欧亚商业生态中的正式身份。",
       descEn: "Gain official CEBC corporate membership status and certificate in Eurasia.",
-      image: "/images/2-1.png",
+      image: "/images/2-1.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -25,7 +25,7 @@ const Benefits = () => {
       titleEn: "Company & Product Visibility",
       descCn: "在CEBC官方平台与展会网络展示企业信息及最多6个产品或解决方案。",
       descEn: "Showcase company profile and up to 6 products or solutions across CEBC platforms.",
-      image: "/images/2-2.jpeg",
+      image: "/images/2-2.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -39,7 +39,7 @@ const Benefits = () => {
       titleEn: "CEBC Business Network",
       descCn: "融入中国与欧亚的企业、机构与行业领军网络，共享跨境资源对接通道。",
       descEn: "Become part of a growing network of companies, institutions and industry leaders.",
-      image: "/images/2-3.jpeg",
+      image: "/images/2-3.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,7 +53,7 @@ const Benefits = () => {
       titleEn: "Market & Opportunity Updates",
       descCn: "定期获取精选中亚及欧亚市场动态、政策风向、招商项目与行业独家资讯。",
       descEn: "Receive curated market developments, policy updates, projects and business opportunities.",
-      image: "/images/2-4.jpeg",
+      image: "/images/2-4.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -67,7 +67,7 @@ const Benefits = () => {
       titleEn: "Priority Invitations",
       descCn: "优先受邀参加商务对接会、政企闭门会议、国际论坛及重点展会VIP活动。",
       descEn: "Receive VIP priority invitations to B2B & B2G meetings, forums and exhibitions.",
-      image: "/images/2-5.jpeg",
+      image: "/images/2-5.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -81,7 +81,7 @@ const Benefits = () => {
       titleEn: "Member Benefits for Services",
       descCn: "享受CEBC专业咨询与落地服务专属优惠（包含一次高管年度战略咨询）。",
       descEn: "Preferential member terms for CEBC advisory (includes one annual strategy consultation).",
-      image: "/images/2-6.jpeg",
+      image: "/images/2-6.webp",
       isDark: false,
       icon: (
         <svg className="w-5 h-5 text-[#F1A424]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -92,12 +92,12 @@ const Benefits = () => {
   ];
 
   return (
-    <section className="relative bg-[#F8F9FB] font-['Inter'] overflow-hidden" id="benefits">
+    <section className="relative bg-[#F8F9FB] font-sans overflow-hidden" id="benefits">
       
-      {/* Mountain Background Silhouette — bg image.png */}
+      {/* Mountain Background Silhouette — bg image.webp */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none"
-        style={{ backgroundImage: "url('/images/bg%20image.png')" }}
+        style={{ backgroundImage: "url('/images/bg%20image.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-[#F8F9FB]/80 via-[#F8F9FB]/30 to-[#F8F9FB]/80"></div>
       </div>
@@ -212,7 +212,9 @@ const Benefits = () => {
               {/* Right Image Thumbnail Column */}
               <div className="w-full sm:w-[130px] md:w-[140px] lg:w-[135px] xl:w-[150px] h-[130px] sm:h-auto min-h-[140px] relative overflow-hidden flex-shrink-0">
                 <img 
-                  src={item.image} 
+                  src={item.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={item.titleEn} 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                 />

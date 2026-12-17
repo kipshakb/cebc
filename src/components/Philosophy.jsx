@@ -5,12 +5,12 @@ const Philosophy = () => {
   const { language } = useLanguage();
 
   return (
-    <section className="relative bg-[#0A1B3F] font-['Inter'] overflow-hidden" id="philosophy">
+    <section className="relative bg-[#0A1B3F] font-sans overflow-hidden" id="philosophy">
       
       {/* Full panoramic mountain/city background with blue tint */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/philosophy_bg.jpg')" }}
+        style={{ backgroundImage: "url('/images/philosophy_bg.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B3F]/85 via-[#0A1B3F]/60 to-[#0A1B3F]/40"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1B3F]/95 via-transparent to-[#0A1B3F]/30"></div>
@@ -83,7 +83,7 @@ const Philosophy = () => {
               </div>
             </div>
             <div className="w-[130px] h-[130px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden mb-6 shadow-[0_10px_40px_rgba(0,0,0,0.3)] border-2 border-white/20 relative">
-              <img src="/images/1-1.jpeg" alt="Connect" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" decoding="async" src="/images/1-1.webp" alt="Connect" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
             </div>
             <h4 className="font-bold text-[13px] md:text-[18px] text-white mb-1">{language === 'en' ? 'Connect with the right people' : '连接关键人物与资源'}</h4>
             {language === 'cn' && <p className="text-[11px] md:text-[14px] text-white/50 leading-[1.5]">Connect with<br/>the right people</p>}
@@ -103,7 +103,7 @@ const Philosophy = () => {
               </div>
             </div>
             <div className="w-[130px] h-[130px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden mb-6 shadow-[0_10px_40px_rgba(0,0,0,0.3)] border-2 border-white/20 relative">
-              <img src="/images/1-2.jpeg" alt="Empower" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" decoding="async" src="/images/1-2.webp" alt="Empower" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
             </div>
             <h4 className="font-bold text-[13px] md:text-[18px] text-white mb-1">{language === 'en' ? 'Empower your business with local access' : '获取市场洞察与支持'}</h4>
             {language === 'cn' && <p className="text-[11px] md:text-[14px] text-white/50 leading-[1.5]">Empower your business<br/>with local access</p>}
@@ -123,7 +123,7 @@ const Philosophy = () => {
               </div>
             </div>
             <div className="w-[130px] h-[130px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden mb-6 shadow-[0_10px_40px_rgba(0,0,0,0.3)] border-2 border-white/20 relative">
-              <img src="/images/1-3.jpeg" alt="Build" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" decoding="async" src="/images/1-3.webp" alt="Build" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
             </div>
             <h4 className="font-bold text-[13px] md:text-[18px] text-white mb-1">{language === 'en' ? 'Build long-term relationships' : '建立长期合作关系'}</h4>
             {language === 'cn' && <p className="text-[11px] md:text-[14px] text-white/50 leading-[1.5]">Build long-term<br/>relationships</p>}
@@ -143,7 +143,7 @@ const Philosophy = () => {
               </div>
             </div>
             <div className="w-[130px] h-[130px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden mb-6 shadow-[0_10px_40px_rgba(0,0,0,0.3)] border-2 border-white/20 relative">
-              <img src="/images/1-4.jpeg" alt="Create" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" decoding="async" src="/images/1-4.webp" alt="Create" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" />
             </div>
             <h4 className="font-bold text-[13px] md:text-[18px] text-white mb-1">{language === 'en' ? 'Create new opportunities together' : '共同创造商业机会'}</h4>
             {language === 'cn' && <p className="text-[11px] md:text-[14px] text-white/50 leading-[1.5]">Create new<br/>opportunities together</p>}

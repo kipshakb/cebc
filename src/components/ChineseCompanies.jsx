@@ -12,7 +12,7 @@ const ChineseCompanies = () => {
       titleEn: 'Market Entry Support',
       descCn: '市场调研、进入策略、本地政策解读与资源精准对接',
       descEn: 'Market research, entry strategy, local policies & resource matchmaking',
-      image: '/images/1-1.jpeg'
+      image: '/images/1-1.webp'
     },
     {
       id: '02',
@@ -21,7 +21,7 @@ const ChineseCompanies = () => {
       titleEn: 'B2B & B2G Business Development',
       descCn: '客户开发、战略伙伴寻找、高层商务对接与政府机构沟通',
       descEn: 'Client development, partner search, B2B meetings & institutional outreach',
-      image: '/images/3-1.png'
+      image: '/images/3-1.webp'
     },
     {
       id: '03',
@@ -30,7 +30,7 @@ const ChineseCompanies = () => {
       titleEn: 'Business & MBA Delegations',
       descCn: '海外企业参访、定制化商务考察、高管研修与MBA交流项目',
       descEn: 'Enterprise visits, customized business tours & executive exchange programs',
-      image: '/images/3-2.png'
+      image: '/images/3-2.webp'
     },
     {
       id: '04',
@@ -39,7 +39,7 @@ const ChineseCompanies = () => {
       titleEn: 'PR, Marketing & Product Launch',
       descCn: '区域品牌塑造、主流媒体传播、多语种本地化营销与发布会执行',
       descEn: 'Regional branding, media coverage, localized marketing & launch events',
-      image: '/images/1-2.jpeg'
+      image: '/images/1-2.webp'
     },
     {
       id: '05',
@@ -48,7 +48,7 @@ const ChineseCompanies = () => {
       titleEn: 'Exhibition & Market Expansion',
       descCn: '国际重点展会规划、展位设计搭建、专业买家邀约与现场展洽',
       descEn: 'Trade show planning, booth build, buyer invitations & onsite support',
-      image: '/images/3-3.png'
+      image: '/images/3-3.webp'
     },
     {
       id: '06',
@@ -57,17 +57,17 @@ const ChineseCompanies = () => {
       titleEn: 'Strategic Consulting & Projects',
       descCn: '跨境投资研报、行业可行性论证、产业落地与合规风险支持',
       descEn: 'Cross-border investment reports, feasibility analysis & compliance advisory',
-      image: '/images/3-4.jpeg'
+      image: '/images/3-4.webp'
     }
   ];
 
   return (
-    <section className="relative bg-[#FAFAFC] font-['Inter'] overflow-hidden" id="chinese-companies">
+    <section className="relative bg-[#FAFAFC] font-sans overflow-hidden" id="chinese-companies">
       
-      {/* Mountain Panorama Background — bg image.png */}
+      {/* Mountain Panorama Background — bg image.webp */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none"
-        style={{ backgroundImage: "url('/images/bg%20image.png')" }}
+        style={{ backgroundImage: "url('/images/bg%20image.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/30 to-white/80"></div>
       </div>
@@ -166,7 +166,9 @@ const ChineseCompanies = () => {
               {/* Image thumbnail */}
               <div className="h-[120px] md:h-[135px] w-full overflow-hidden relative">
                 <img 
-                  src={service.image} 
+                  src={service.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={service.titleEn} 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                 />
@@ -193,7 +195,7 @@ const ChineseCompanies = () => {
       <div className="relative z-10 bg-[#0A1B3F] overflow-hidden shadow-2xl">
         <div 
           className="absolute inset-0 z-0 opacity-20 bg-cover bg-center pointer-events-none" 
-          style={{ backgroundImage: 'url(/images/1-4.jpeg)' }}
+          style={{ backgroundImage: 'url(/images/1-4.webp)' }}
         ></div>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-12 md:py-16 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between">

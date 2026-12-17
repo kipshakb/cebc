@@ -10,33 +10,33 @@ const Connections = () => {
       titleEn: "Government & Business Meetings",
       desc: "对接政府机构、行业协会、重要企业，促进务实合作。",
       descEn: "Engage with government bodies, industry associations and leading companies to advance practical cooperation.",
-      image: "/images/3-1.png"
+      image: "/images/3-1.webp"
     },
     {
       title: "商务代表团",
       titleEn: "Business Delegations",
       desc: "组织企业考察、商务访问和定制化对接活动。",
       descEn: "Organize tailored business delegations, company visits and matchmaking programs.",
-      image: "/images/3-2.png"
+      image: "/images/3-2.webp"
     },
     {
       title: "行业论坛与展会",
       titleEn: "Industry Events & Exhibitions",
       desc: "汇聚行业领袖、专家学者和企业，分享趋势，创造合作机遇。",
       descEn: "Bring together industry leaders, experts and companies to share insights and create new opportunities.",
-      image: "/images/3-3.png"
+      image: "/images/3-3.webp"
     },
     {
       title: "企业与项目访问",
       titleEn: "Company & Project Visits",
       desc: "深入企业与项目现场，了解实际需求，推动解决方案落地。",
       descEn: "Visit companies and project sites to understand real needs and facilitate solutions.",
-      image: "/images/3-4.jpeg"
+      image: "/images/3-4.webp"
     }
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-white font-['Inter']" id="connections">
+    <section className="py-16 md:py-24 bg-white font-sans" id="connections">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         
         <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-16">
@@ -69,7 +69,7 @@ const Connections = () => {
           {connections.map((item, index) => (
             <div key={index} className="flex flex-col group cursor-pointer">
               <div className="h-[180px] md:h-[220px] overflow-hidden mb-4 md:mb-6">
-                <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               
               <h3 className="text-[16px] md:text-[24px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? item.titleEn : item.title}</h3>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Application = () => {
@@ -12,9 +12,28 @@ const Application = () => {
     website: '',
     industry: '',
     markets: [],
-    needs: ''
+    needs: '',
+    refCode: '' // поле-ловушка для ботов, людям не видно
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(null); // null | 'invalid' | 'failed'
+  const isSendingRef = useRef(false);
+  const successRef = useRef(null);
+
+  // Блок с благодарностью короче формы: без прокрутки он остался бы за пределами экрана
+  useEffect(() => {
+    if (isSubmitted) successRef.current?.scrollIntoView({ block: 'center' });
+  }, [isSubmitted]);
+
+  const errorText = {
+    invalid: language === 'en'
+      ? 'Please check that all fields are filled in correctly.'
+      : '请检查各项信息是否填写正确。',
+    failed: language === 'en'
+      ? 'We could not submit your application. Please try again or email us at info@cebc.org.'
+      : '申请提交失败，请重试，或发送邮件至 info@cebc.org 与我们联系。'
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -23,9 +42,13 @@ const Application = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSendingRef.current) return;
+
+    isSendingRef.current = true;
+    setIsSubmitting(true);
+    setError(null);
 
     try {
-      // Send raw data to our backend endpoint
       const response = await fetch('/api/submit', {
         method: 'POST',
         headers: {
@@ -37,11 +60,14 @@ const Application = () => {
       if (response.ok) {
         setIsSubmitted(true);
       } else {
-        alert(language === 'en' ? 'Failed to submit application. Please try again.' : 'Ошибка при отправке заявки. Пожалуйста, попробуйте еще раз.');
+        setError(response.status === 400 ? 'invalid' : 'failed');
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      alert(language === 'en' ? 'An error occurred. Please try again later.' : 'Произошла ошибка. Пожалуйста, попробуйте позже.');
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      setError('failed');
+    } finally {
+      isSendingRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -49,7 +75,7 @@ const Application = () => {
     return (
       <section className="py-24 bg-[#0A1B3F]" id="application">
         <div className="max-w-[800px] mx-auto px-6 text-center">
-          <div className="bg-white p-16 rounded-[2px] shadow-2xl">
+          <div ref={successRef} role="status" className="bg-white p-8 md:p-16 rounded-[2px] shadow-2xl">
             <div className="text-[#F1A424] mb-6">
               <svg className="w-16 h-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -64,11 +90,11 @@ const Application = () => {
   }
 
   return (
-    <section className="relative pb-20 md:pb-32 pt-12 md:pt-16 font-['Inter']" id="application">
+    <section className="relative pb-20 md:pb-32 pt-12 md:pt-16 font-sans" id="application">
       {/* Background Image - Shared with Pricing via bg-fixed */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url('/images/pricing_bg.jpg')" }}
+        style={{ backgroundImage: "url('/images/pricing_bg.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1B3F] via-[#0A1B3F]/95 to-[#0A1B3F]/95"></div>
       </div>
@@ -106,10 +132,13 @@ const Application = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Company Name' : '公司名称'} <span className="text-[#F1A424]">*</span></label>
+                    <label htmlFor="companyName" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Company Name' : '公司名称'} <span className="text-[#F1A424]">*</span></label>
                     <input 
+                      id="companyName" 
                       type="text" 
-                      name="companyName" 
+                      name="companyName"
+                      maxLength={200}
+                      autoComplete="organization"
                       required
                       placeholder={language === 'en' ? 'Enter company name' : '请输入公司名称'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
@@ -117,10 +146,13 @@ const Application = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Contact Person' : '联系人'} <span className="text-[#F1A424]">*</span></label>
+                    <label htmlFor="contactPerson" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Contact Person' : '联系人'} <span className="text-[#F1A424]">*</span></label>
                     <input 
+                      id="contactPerson" 
                       type="text" 
-                      name="contactPerson" 
+                      name="contactPerson"
+                      maxLength={100}
+                      autoComplete="name"
                       required
                       placeholder={language === 'en' ? 'Enter name' : '请输入姓名'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
@@ -128,10 +160,13 @@ const Application = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Position' : '职位'} <span className="text-[#F1A424]">*</span></label>
+                    <label htmlFor="position" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Position' : '职位'} <span className="text-[#F1A424]">*</span></label>
                     <input 
+                      id="position" 
                       type="text" 
-                      name="position" 
+                      name="position"
+                      maxLength={100}
+                      autoComplete="organization-title"
                       required
                       placeholder={language === 'en' ? 'Enter position' : '请输入职位'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
@@ -139,10 +174,13 @@ const Application = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Email' : '邮箱'} <span className="text-[#F1A424]">*</span></label>
+                    <label htmlFor="email" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Email' : '邮箱'} <span className="text-[#F1A424]">*</span></label>
                     <input 
+                      id="email" 
                       type="email" 
-                      name="email" 
+                      name="email"
+                      maxLength={254}
+                      autoComplete="email"
                       required
                       placeholder={language === 'en' ? 'Enter email' : '请输入邮箱'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
@@ -150,10 +188,13 @@ const Application = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Mobile' : '手机'} <span className="text-[#F1A424]">*</span></label>
+                    <label htmlFor="mobile" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Mobile' : '手机'} <span className="text-[#F1A424]">*</span></label>
                     <input 
+                      id="mobile" 
                       type="tel" 
-                      name="mobile" 
+                      name="mobile"
+                      maxLength={40}
+                      autoComplete="tel"
                       required
                       placeholder={language === 'en' ? 'Enter mobile number' : '请输入手机号码'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
@@ -161,18 +202,22 @@ const Application = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Company Website' : '公司网站'}</label>
+                    <label htmlFor="website" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Company Website' : '公司网站'}</label>
                     <input 
+                      id="website" 
                       type="text" 
-                      name="website" 
+                      name="website"
+                      maxLength={300}
+                      autoComplete="url"
                       placeholder={language === 'en' ? 'Enter company website' : '请输入公司网站'}
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-[14px]"
                       onChange={handleChange}
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Industry' : '所属行业'}</label>
+                    <label htmlFor="industry" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Industry' : '所属行业'}</label>
                     <select 
+                      id="industry" 
                       name="industry"
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-gray-500 text-[14px]"
                       onChange={handleChange}
@@ -188,15 +233,16 @@ const Application = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Markets of Interest' : '关注市场'}</label>
+                    <label htmlFor="markets" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'Markets of Interest' : '关注市场'}</label>
                     <select 
+                      id="markets" 
                       name="markets"
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-[2px] focus:outline-none focus:ring-1 focus:ring-[#0A1B3F] focus:border-[#0A1B3F] transition-colors text-gray-500 text-[14px]"
                       onChange={(e) => {
-                        const values = Array.from(e.target.selectedOptions, option => option.value);
-                        setFormData(prev => ({ ...prev, markets: values }));
+                        const { value } = e.target;
+                        setFormData(prev => ({ ...prev, markets: [value] }));
                       }}
-                      defaultValue={[]}
+                      defaultValue=""
                     >
                       <option value="" disabled>{language === 'en' ? 'Select Markets' : '请选择关注市场'}</option>
                       <option value="china">{language === 'en' ? 'China' : '中国 (China)'}</option>
@@ -214,9 +260,10 @@ const Application = () => {
                 </div>
 
                 <div className="pt-2">
-                  <label className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'What are you looking for in Eurasia?' : '您在欧亚地区的主要需求'}</label>
+                  <label htmlFor="needs" className="block text-[13px] font-bold text-[#0A1B3F] mb-2">{language === 'en' ? 'What are you looking for in Eurasia?' : '您在欧亚地区的主要需求'}</label>
                   <div className="relative">
                     <textarea 
+                      id="needs" 
                       name="needs"
                       maxLength={300}
                       rows="4"
@@ -230,14 +277,31 @@ const Application = () => {
                   </div>
                 </div>
 
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="refCode">Reference code</label>
+                  <input type="text" id="refCode" name="refCode" tabIndex={-1} autoComplete="off" onChange={handleChange} />
+                </div>
+
                 <div className="pt-4">
+                  {error && (
+                    <p role="alert" className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-[2px] text-[14px] text-red-700">
+                      {errorText[error]}
+                    </p>
+                  )}
                   <button 
                     type="submit"
-                    className="w-full bg-[#0A1B3F] text-white py-4 rounded-[2px] font-bold hover:bg-[#0A1B3F]/90 transition-colors flex items-center justify-center text-[14px] tracking-wide"
+                    disabled={isSubmitting}
+                    className="w-full bg-[#0A1B3F] text-white py-4 rounded-[2px] font-bold hover:bg-[#0A1B3F]/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-[14px] tracking-wide"
                   >
-                    {language === 'en' ? 'SUBMIT APPLICATION' : '提交申请'}
-                    {language === 'cn' && <span className="text-[10px] font-normal ml-2">SUBMIT APPLICATION</span>}
-                    <span className="ml-2">→</span>
+                    {isSubmitting ? (
+                      language === 'en' ? 'SUBMITTING…' : '提交中…'
+                    ) : (
+                      <>
+                        {language === 'en' ? 'SUBMIT APPLICATION' : '提交申请'}
+                        {language === 'cn' && <span className="text-[10px] font-normal ml-2">SUBMIT APPLICATION</span>}
+                        <span className="ml-2">→</span>
+                      </>
+                    )}
                   </button>
                   
                   <div className="text-center mt-6">

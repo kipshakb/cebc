@@ -29,7 +29,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed w-full z-50 bg-white font-['Inter'] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+    <nav className="fixed w-full z-50 bg-white font-sans shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-12">
         <div className="flex justify-between items-center h-[70px] md:h-[90px]">
           

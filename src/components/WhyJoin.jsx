@@ -5,7 +5,7 @@ const WhyJoin = () => {
   const { language } = useLanguage();
 
   return (
-    <section className="py-20 md:py-32 bg-[#F8F9FA] font-['Inter']" id="whyjoin">
+    <section className="py-20 md:py-32 bg-[#F8F9FA] font-sans" id="whyjoin">
       <div className="max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
         
         <div className="flex flex-col items-center mb-16">

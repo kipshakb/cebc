@@ -12,56 +12,56 @@ const EurasianCooperation = () => {
   ];
 
   const gallery = [
-    { titleCn: '企业参访', titleEn: 'Company Visits', image: '/images/3-4.jpeg' },
-    { titleCn: '政府及机构会议', titleEn: 'Government & Institutional Meetings', image: '/images/3-1.png' },
-    { titleCn: '国际论坛与重大活动', titleEn: 'International Forums & Events', image: '/images/1-1.jpeg' },
-    { titleCn: '展会与市场拓展', titleEn: 'Exhibitions & Market Development', image: '/images/3-3.png' },
-    { titleCn: '项目考察', titleEn: 'Project Site Visits', image: '/images/1-3.jpeg' },
-    { titleCn: '项目合作', titleEn: 'Project Cooperation', image: '/images/1-2.jpeg' },
-    { titleCn: 'B2B 对接', titleEn: 'B2B Matchmaking', image: '/images/1-4.jpeg' },
-    { titleCn: '商务及MBA代表团', titleEn: 'Business & MBA Delegations', image: '/images/3-2.png' },
+    { titleCn: '企业参访', titleEn: 'Company Visits', image: '/images/3-4.webp' },
+    { titleCn: '政府及机构会议', titleEn: 'Government & Institutional Meetings', image: '/images/3-1.webp' },
+    { titleCn: '国际论坛与重大活动', titleEn: 'International Forums & Events', image: '/images/1-1.webp' },
+    { titleCn: '展会与市场拓展', titleEn: 'Exhibitions & Market Development', image: '/images/3-3.webp' },
+    { titleCn: '项目考察', titleEn: 'Project Site Visits', image: '/images/1-3.webp' },
+    { titleCn: '项目合作', titleEn: 'Project Cooperation', image: '/images/1-2.webp' },
+    { titleCn: 'B2B 对接', titleEn: 'B2B Matchmaking', image: '/images/1-4.webp' },
+    { titleCn: '商务及MBA代表团', titleEn: 'Business & MBA Delegations', image: '/images/3-2.webp' },
   ];
 
   const partners = [
     { 
       name: '2026 SCO Business Council Annual Meeting', 
       shortName: 'SCO 2026', 
-      logo: '/images/SCO_logo-01.png' 
+      logo: '/images/SCO_logo-01.webp' 
     },
     { 
       name: 'World Nomad Games (2024)', 
       shortName: 'WNG 2024', 
-      logo: '/images/wng%20logo.png' 
+      logo: '/images/wng%20logo.webp' 
     },
     { 
       name: 'RES 2026 Astana', 
       shortName: 'RES 2026', 
-      logo: '/images/res.png' 
+      logo: '/images/res.webp' 
     },
     { 
       name: 'GLA Global Logistics Conference', 
       shortName: 'GLA 2025', 
-      logo: '/images/gla.png' 
+      logo: '/images/gla.webp' 
     },
     { 
       name: 'C5+1 Business Forum', 
       shortName: 'C5+1', 
-      logo: '/images/c5+1.png' 
+      logo: '/images/c5+1.webp' 
     },
     { 
       name: 'GDTE (Guangzhou)', 
       shortName: 'GDTE', 
-      logo: '/images/gdte.png' 
+      logo: '/images/gdte.webp' 
     },
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAFC] font-['Inter'] relative overflow-hidden" id="eurasian-cooperation">
+    <section className="py-16 md:py-24 bg-[#FAFAFC] font-sans relative overflow-hidden" id="eurasian-cooperation">
       
-      {/* Mountain Panorama Background — bg image.png */}
+      {/* Mountain Panorama Background — bg image.webp */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none"
-        style={{ backgroundImage: "url('/images/bg%20image.png')" }}
+        style={{ backgroundImage: "url('/images/bg%20image.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/30 to-white/80"></div>
       </div>
@@ -158,7 +158,9 @@ const EurasianCooperation = () => {
               className="relative h-[180px] md:h-[240px] group overflow-hidden rounded-sm bg-gray-900 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300"
             >
               <img 
-                src={item.image} 
+                src={item.image}
+                loading="lazy"
+                decoding="async"
                 alt={item.titleEn} 
                 className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" 
               />
@@ -205,7 +207,9 @@ const EurasianCooperation = () => {
                 <div className="w-full h-[80px] md:h-[100px] flex items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105">
                   {partner.logo ? (
                     <img 
-                      src={partner.logo} 
+                      src={partner.logo}
+                      loading="lazy"
+                      decoding="async"
                       alt={partner.name} 
                       className="max-h-[70px] md:max-h-[90px] max-w-full object-contain" 
                     />

@@ -5,7 +5,7 @@ const Footer = () => {
   const { language } = useLanguage();
 
   return (
-    <footer className="bg-[#0A1B3F] text-white font-['Inter'] pt-16 md:pt-24 pb-6 md:pb-8">
+    <footer className="bg-[#0A1B3F] text-white font-sans pt-16 md:pt-24 pb-6 md:pb-8">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 lg:gap-24 mb-12 md:mb-16">
           

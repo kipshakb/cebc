@@ -5,11 +5,11 @@ const Pricing = () => {
   const { language } = useLanguage();
 
   return (
-    <section className="relative pt-16 md:pt-24 pb-12 md:pb-16 font-['Inter']" id="pricing">
+    <section className="relative pt-16 md:pt-24 pb-12 md:pb-16 font-sans" id="pricing">
       {/* Background Image - Shared with Application via bg-fixed */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url('/images/image.png')" }}
+        style={{ backgroundImage: "url('/images/image.webp')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A1B3F]/85 via-[#0A1B3F]/60 to-[#0A1B3F]/85"></div>
       </div>

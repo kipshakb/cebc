@@ -5,11 +5,11 @@ const Hero = () => {
   const { language } = useLanguage();
 
   return (
-    <section className="relative min-h-[100vh] flex flex-col overflow-hidden font-['Inter'] pt-[70px] md:pt-[90px]" id="hero">
+    <section className="relative min-h-[100vh] flex flex-col overflow-hidden font-sans pt-[70px] md:pt-[90px]" id="hero">
       {/* Background Image */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/Shenzhen-hiteck-4.jpg.jpeg')" }}
+        style={{ backgroundImage: "url('/images/Shenzhen-hiteck-4.webp')" }}
       >
         {/* Soft overlay to make text readable but keep image visible */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B3F]/80 via-[#0A1B3F]/40 to-transparent"></div>
