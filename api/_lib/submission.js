@@ -70,7 +70,7 @@ async function saveToBitable(data, env) {
     throw new Error('Bitable environment variables are not set');
   }
 
-  const signal = AbortSignal.timeout(6000);
+  const signal = AbortSignal.timeout(15000);
   const { tenant_access_token: token } = await postJson(
     `${FEISHU_API}/auth/v3/tenant_access_token/internal`,
     { app_id: FEISHU_APP_ID, app_secret: FEISHU_APP_SECRET },
@@ -124,7 +124,7 @@ async function notifyBot(data, savedToTable, env) {
   await postJson(
     env.FEISHU_BOT_WEBHOOK_URL,
     { msg_type: 'text', content: { text: buildBotText(data, savedToTable) } },
-    { signal: AbortSignal.timeout(3000) },
+    { signal: AbortSignal.timeout(5000) },
   );
 }
 
